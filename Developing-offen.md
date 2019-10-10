@@ -1,0 +1,129 @@
+# Developing offen
+
+## Required tools
+
+Developing offen currently requires [Docker][docker] and [docker-compose][] to be installed and working correctly. Both tools are free and available for Linux, Windows and Mac.
+
+If your system knows how to run `make` it will help a lot with common tasks like installing dependencies and building, yet you will still be able to work on offen without it (which is likely the case if you are developing on Windows). If you are on an older version of Windows and want to use `make`, consider installing [Git Bash][git-bash], if you are using Windows 10, you could use the [Windows Subsystem for Linux][wsl]. Alternatively you can look up the commands in the Makefile and resort to manually running them in sequence.
+
+[docker]: https://docs.docker.com/install/
+[docker-compose]: https://docs.docker.com/compose/install/
+[git-bash]: https://gitforwindows.org/
+[wsl]: https://docs.microsoft.com/en-us/windows/wsl/install-win10
+
+## Programming languages
+
+The server side application is written in [Go][golang] while the client is written in plain JavaScript
+
+[golang]: https://golang.org
+
+### Go
+
+Go is currently at version 1.13 and all code can expect all features present in that version. Formatting happens using [`go fmt`][fmt] and [`go vet`][vet] is enforced in CI. In case you would like to contribute to offen, but haven't used Go before don't be scared. It is easy to pick up and has great learning resources, head over to the [Go wiki][wiki] if you're interested.
+
+[fmt]: https://blog.golang.org/go-fmt-your-code
+[vet]: https://golang.org/cmd/vet/
+[wiki]: https://github.com/golang/go/wiki
+
+### JavaScript
+
+offen tries to keep its build setup simple, which is why transpilers like [babel][] are not part of the build pipeline. In turn this means, offen uses ES5 syntax only so older browsers do not choke on the bundle and can fall back gracefully. Another reason for not using ES6+ syntax is keeping the codebase readable for non-technical people who are interested in what offen is doing under the hood.
+
+Code is following the [Standard JS][standard] styleguide which is enforced in CI. Unit tests are being run using [mochify.js][mochify] which means you can access a native and up-to-date browser API in your tests.
+
+[babel]: https://babeljs.io/
+[standard]: https://standardjs.com/
+[mochify]: https://github.com/mantoni/mochify.js
+
+## Setup
+
+### First run
+
+After cloning the repository, you will need to do two things:
+
+1. Pull the required docker images and install each container's dependencies:
+    ```
+    make setup
+    ```
+1. Bootstrap the development database:
+    ```
+    make bootstrap
+    ```
+You should now be able to start your local version of offen using `docker-compose`:
+```
+docker-compose up
+```
+
+To see if the application is working as intended visit `http://localhost:8080` in your browser or use the application's health check:
+
+```
+➜  ~ curl -X GET http://localhost:8080/healthz
+{"ok":true}
+```
+
+You can stop the application using `Ctrl+C`, in case you want to tear down the current environment and delete the data stored in the local database you can use:
+```
+docker-compose down
+```
+
+### Updating dependencies
+
+In case the dependencies consumed by one of the containers have changed, you can run the following command to get an up-to-date version:
+
+```
+make update
+```
+
+### Rebuilding Docker images
+
+In case the Dockerfiles defining the development images have changes you will need to rebuild the local images using:
+
+```
+make dev-build
+```
+
+### Running database migrations
+
+If your local database schema is out of date and you need to apply the latest migrations, run
+
+```
+make migrate
+```
+
+## Generating usage data for development
+
+As all usage data is encrypted and bound to user keys it is not possible to script the generation of seed data used for development. In the default development setup, the ìndex page at <http://localhost:8080> deploys the offen script using the "develop" account that is available using the development login. This means you can manually create usage data by simply visiting the index page.
+
+## Understanding the development setup
+
+When compiled, offen builds into a single binary file that includes the server application as well as all assets it serves. This is great for distribution, but it's a tedious process hindering a rapid feedback cycle in development. This is why when running the development environment the following setup will be launched:
+
+- the `server` application starts and is routed as-is through an `nginx` reverse proxy. Package [refresh][] is used to live reload the application on code changes
+- on top of the server application, the routes for the client side sub-applications (the `auditorium`, the `vault`  and the `script`) are overridden by the `nginx` setup and routed to a [live-reloading development version][budo] of these subapps
+
+All routes served are identical to the compiled version so the development environment will behave just like a production one, only with automated rebuilding and faster feedback.
+
+### Running tests
+
+To run the test of a single container, the easiest way is simply using `docker-compose` to execute the command inside the container, e.g.:
+
+```
+docker-compose run auditorium npm t
+```
+
+for client containers and
+
+```
+docker-compose run make test
+```
+
+for the server application.
+
+Running all tests for all containers can be done using:
+
+```
+make test
+```
+
+[refresh]: https://github.com/markbates/refresh
+[budo]: https://github.com/mattdesl/budo

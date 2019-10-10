@@ -1,5 +1,3 @@
-# Developing offen
-
 ## Required tools
 
 Developing offen currently requires [Docker][docker] and [docker-compose][] to be installed and working correctly. Both tools are free and available for Linux, Windows and Mac.

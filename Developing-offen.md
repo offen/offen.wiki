@@ -52,9 +52,9 @@ After cloning the repository, you will need to do two things:
     ```
     make bootstrap
     ```
-You should now be able to start your local version of offen using `docker-compose`:
+You should now be able to start your local version of offen using:
 ```
-docker-compose up
+make up
 ```
 
 To see if the application is working as intended visit <http://localhost:8080> in your browser or use the application's health check:

@@ -66,7 +66,7 @@ To see if the application is working as intended visit <http://localhost:8080> i
 
 You can stop the application using `Ctrl+C`, in case you want to tear down the current environment and delete the data stored in the local database you can use:
 ```
-docker-compose down
+make down
 ```
 
 ### Updating dependencies
@@ -117,7 +117,7 @@ docker-compose run auditorium npm t
 for client containers and
 
 ```
-docker-compose run make test
+docker-compose run server make test
 ```
 
 for the server application.

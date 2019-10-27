@@ -2,17 +2,13 @@ offen is distributed as a single binary `offen` that you can download and deploy
 
 [offen/offen]: https://hub.docker.com/r/offen/offen
 
-## Main command `offen`
+## Starting the application
 
-Running `offen` starts the actual application, listening to the port you configured. When deploying the application and exposing it to the internet, this will be the command you will be using.
+Running `offen` without any arguments starts the actual application, listening to the port you configured. When deploying the application and exposing it to the internet, this will be the command you will be using.
 
-It is also aliased as `offen serve`
+It is also aliased as `offen serve`.
 
 ## Subcommands
-
-### `offen version`
-
-Running `offen version` prints information about the revision the binary has been built from.
 
 ### `offen bootstrap`
 
@@ -26,17 +22,7 @@ Usage of bootstrap:
         the configuration file (default "bootstrap.yml")
 ```
 
-### `offen migrate`
-
-Running `offen migrate` applies pending database migrations to the configured database. This is only necessary in case you have updated the binary installation and run it against the same database setup.
-
-In case you have configured offen to run as a single node setup (which is the default), this will automatically be run on application startup. Running migrations manually really only is required in case you deploy offen as a horizontally scaling service.
-
-### `offen expire`
-
-Event data in offen is expected to expire and be pruned after a defined timeframe (the default value is half a year). Running `offen expire` looks for events in the configured database that qualify for deletion and removes them. This is a destructive operation and cannot be undone.
-
-In case you have configured offen to run as a single node setup (which is the default), a job running this command will automatically be scheduled, so you will never need to run this yourself. Purging expired events manually really only is required in case you deploy offen as a horizontally scaling service.
+In case the current runtime configuration is incomplete, this command will generate missing secrets and store them on the system so that they get picked up when the application is run the next time.
 
 ### `offen secret`
 
@@ -51,3 +37,163 @@ Usage of secret:
 ```
 
 The default length of 16 is a good default for the secrets required for configuring the application.
+
+### `offen version`
+
+Running `offen version` prints information about the revision the binary has been built from.
+
+--
+
+### When run as a horizontally scaling service
+
+#### `offen migrate`
+
+Running `offen migrate` applies pending database migrations to the configured database. This is only necessary in case you have updated the binary installation and run it against the same database setup.
+
+In case you have configured offen to run as a single node setup (which is the default), this will automatically be run on application startup. Running migrations manually really only is required in case you deploy offen as a horizontally scaling service.
+
+#### `offen expire`
+
+Event data in offen is expected to expire and be pruned after a defined timeframe (the default value is half a year). Running `offen expire` looks for events in the configured database that qualify for deletion and removes them. This is a destructive operation and cannot be undone.
+
+In case you have configured offen to run as a single node setup (which is the default), a job running this command will automatically be scheduled, so you will never need to run this yourself. Purging expired events manually really only is required in case you deploy offen as a horizontally scaling service.
+
+## Configuring the application at runtime
+
+The main interface to configuring offen at runtime is using your systems environment variables. All variables are following the pattern of `OFFEN_<scope>_<key>`, e.g. `OFFEN_SERVER_PORT`. In addition to setting variables in the environment offen also allows for setting these values in [`env` files][dotenv].
+
+[dotenv]: https://github.com/joho/godotenv
+
+### Lookup order
+
+#### On Linux
+
+When running on Linux, offen looks for files named `offen.env` in the following locations, highest precedence first:
+
+- In the working directory where the `offen` binary is located, which can be used for installation specific config values
+- In `~/.config` which can be used for user-specific config values
+- In `/etc/offen` which can be used for system-wide config values
+
+#### On MacOS
+
+_TBD_
+
+#### On Windows
+
+_TBD_
+
+### Configuration format
+
+`env` files will specify the same keys the environment variables use, e.g.:
+
+```
+OFFEN_SERVER_PORT = "4000"
+OFFEN_DATABASE_DIALECT = "sqlite3"
+OFFEN_DATABASE_CONNECTIONSTRING = "/opt/offen/data/db.sqlite"
+```
+
+### Configuration options
+
+#### `OFFEN_SERVER_PORT`
+
+Defaults to `8080`.
+
+The port the application listens on. 
+
+#### `OFFEN_SERVER_REVERSE_PROXY`
+
+Defaults to `false`.
+
+If set to `true` the application will assume it is running behind a reverse proxy. This means it does not add caching or security related headers to any response. Logging requests to `stdout` is also disabled.
+
+---
+
+#### `OFFEN_DATABASE_DIALECT`
+
+Defaults to `sqlite3`.
+
+The SQL dialect to use. Supported options are `sqlite3`, `postgres` or `mysql`.
+
+#### `OFFEN_DATABASE_CONNECTIONSTRING`
+
+Defaults to `/tmp/offen.db`
+
+The connection string or location of the database. For `sqlite3` this will be the location of the database file, for other dialects, it will be the URL the database is located at, including credentials needed to access it.
+
+__Heads up:__ Using the default value will mean all data is lost at the next system restart, so you will likely not want to use the default for purposes other than testing.
+
+---
+
+#### `OFFEN_APP_DEVELOPMENT`
+
+Defaults to `false`.
+
+If set to `true` the application assumes it is running in development mode, which will add verbose logging and disable production specific optimizations.
+
+#### `OFFEN_APP_EVENTRETENTIONPERIOD`
+
+Defaults to `4464h`.
+
+This value specifies how long events are kept before being deleted. It also determines the expiry date of the user cookie that is used to enable users to access their data. The value is expected to be specified as a valid [Golang duration string][go-duration]. Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
+
+[go-duration]: https://golang.org/pkg/time/#ParseDuration
+
+#### `OFFEN_APP_DISABLESECURECOOKIE`
+
+Defaults to `false`.
+
+By default, offen uses secure cookies, meaning they will be only be sent along with HTTPS requests. In case you need to host your instance using HTTP, you can set this key to `true` to disable secure cookies.
+
+**Heads up**: We strongly recommend running offen using a connection secured by SSL. Get in touch if you need help evaluating the options for enabling HTTPS for your site.
+
+#### `OFFEN_APP_LOGLEVEL`
+
+Defaults to `info`.
+
+Specifies the application's log level. Possible values are `debug`, `info`, `warn`, `error`. If you use a level higher than `info`, access logging - which is happening at `info` level - will be suppressed.
+
+#### `OFFEN_APP_SINGLENODE`
+
+Defaults to `true`.
+
+In case you want to run offen as a horizontally scaling service, you can set this value to `true`. This will disable all cron jobs and similar that handle automated database migration and event expiration.
+
+---
+
+#### `OFFEN_SECRETS_COOKIEEXCHANGE`
+
+No default value.
+
+A Base64 encoded secret that is used for signing cookies. Ideally, it is of 16 bytes length. Changing this value during the lifecycle of the application means all currently active account user sessions are invalidated and users would have to log in again.
+
+#### `OFFEN_SECRETS_EMAILSALT`
+
+No default value.
+
+offen does not store Email addresses in plain text, but in a hashed form. This salt is used for hashing addresses. Ideally, it is of 16 bytes length. This value is not expected to change during the lifecycle of an offen instance. Changing it would mean all existing user accounts **cannot log in anymore**.
+
+---
+
+#### `OFFEN_SMTP_USER`
+
+No default value.
+
+The SMTP user name used when sending transactional email.
+
+#### `OFFEN_SMTP_PASSWORD`
+
+No default value.
+
+The SMTP user name used when sending transactional email.
+
+#### `OFFEN_SMTP_HOST`
+
+No default value.
+
+The SMTP hostname used when sending transactional email.
+
+#### `OFFEN_SMTP_PORT`
+
+Default value `587`.
+
+The SMTP port used when sending transactional email.

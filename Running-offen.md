@@ -100,7 +100,7 @@ Defaults to `8080`.
 
 The port the application listens on. 
 
-#### `OFFEN_SERVER_REVERSE_PROXY`
+#### `OFFEN_SERVER_REVERSEPROXY`
 
 Defaults to `false`.
 

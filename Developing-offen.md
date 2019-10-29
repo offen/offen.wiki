@@ -146,3 +146,9 @@ offen aims to protect all of the data it is handling from 3rd party scripts that
 The `vault` is a basic HTML document that is supposed to be loaded in an invisible iframe by any application that wants to use it to interact with the server. It runs a script that is listening for `postMessage` messages emitted by its host document. It is also able to query for data - either in the local IndexedDB or against the `server` - and respond to messages if needed. Message origins are checked and responses are limited to messages coming from the same domain, ensuring no data is leaked to 3rd parties.
 
 The `vault` should be the only interface for both the `script` and the `auditorium` to read and update data on the `server` as it ensures all data exchange is protected. The `vault` also has two other important responsibilities: it handles all client-side cryptography, ensuring event data is encrypted before leaving the browser, as well as managing the data that is persisted in the local IndexedDB. Handling IndexedDB operations from the `vault` also ensures it is only accessible to offen and protected from 3rd party access.
+
+### The `auditorium`
+
+A pure client side application, the `auditorium` is responsible for displaying usage data to both users and operators. It is also used to manage data and accounts.
+
+This application is only concerned with display logic and performing requests against the vault, all business logic will be a concern of the `vault` instead. The `auditorium` should never read or write data from and to sources other than the embedded `vault`.

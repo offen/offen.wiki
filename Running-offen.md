@@ -66,17 +66,13 @@ The main interface to configuring offen at runtime is using your systems environ
 
 ### Lookup order
 
-#### On Linux
+#### On Linux and MacOS
 
 When running on Linux, offen looks for files named `offen.env` in the following locations, highest precedence first:
 
 - In the working directory where the `offen` binary is located, which can be used for installation specific config values
 - In `~/.config` which can be used for user-specific config values
 - In `/etc/offen` which can be used for system-wide config values
-
-#### On MacOS
-
-_TBD_
 
 #### On Windows
 
@@ -94,6 +90,8 @@ OFFEN_DATABASE_CONNECTIONSTRING = "/opt/offen/data/db.sqlite"
 
 ### Configuration options
 
+The `SERVER` namespace collects settings that affect the behavior of the HTTP server that is serving the application.
+
 #### `OFFEN_SERVER_PORT`
 
 Defaults to `8080`.
@@ -106,7 +104,17 @@ Defaults to `false`.
 
 If set to `true` the application will assume it is running behind a reverse proxy. This means it does not add caching or security related headers to any response. Logging requests to `stdout` is also disabled.
 
+#### `OFFEN_SERVER_DISABLESECURECOOKIE`
+
+Defaults to `false`.
+
+By default, offen uses secure cookies, meaning they will be only be sent along with HTTPS requests. In case you need to host your instance using HTTP, you can set this key to `true` to disable secure cookies.
+
+**Heads up**: We strongly recommend running offen using a connection secured by SSL. Get in touch if you need help evaluating the options for enabling HTTPS for your site.
+
 ---
+
+The `DATABASE` namespace collects settings regarding the connected persistence layer. If you do not configure any of these, offen will be able to start, but data will not persist as it will be saved into a local temporary database.
 
 #### `OFFEN_DATABASE_DIALECT`
 
@@ -124,6 +132,8 @@ __Heads up:__ Using the default value will mean all data is lost at the next sys
 
 ---
 
+The `APP` namespace affects how the application will behave.
+
 #### `OFFEN_APP_DEVELOPMENT`
 
 Defaults to `false`.
@@ -138,6 +148,8 @@ This value specifies how long events are kept before being deleted. It also dete
 
 [go-duration]: https://golang.org/pkg/time/#ParseDuration
 
+
+
 #### `OFFEN_APP_DISABLESECURECOOKIE`
 
 Defaults to `false`.
@@ -145,6 +157,12 @@ Defaults to `false`.
 By default, offen uses secure cookies, meaning they will be only be sent along with HTTPS requests. In case you need to host your instance using HTTP, you can set this key to `true` to disable secure cookies.
 
 **Heads up**: We strongly recommend running offen using a connection secured by SSL. Get in touch if you need help evaluating the options for enabling HTTPS for your site.
+
+#### `OFFEN_APP_LOCALE`
+
+Defaults to `en`.
+
+The locale the application will use when displaying user facing text. Right now, only `en` is supported. In case you want to contribute to offen by adding a new locale, we'd love to hear from you.
 
 #### `OFFEN_APP_LOGLEVEL`
 
@@ -160,6 +178,8 @@ In case you want to run offen as a horizontally scaling service, you can set thi
 
 ---
 
+The `SECRETS` namespace collects secrets used for signing cookies and hashing account data. All of the values are required to be populated.
+
 #### `OFFEN_SECRETS_COOKIEEXCHANGE`
 
 No default value.
@@ -173,6 +193,8 @@ No default value.
 offen does not store Email addresses in plain text, but in a hashed form. This salt is used for hashing addresses. Ideally, it is of 16 bytes length. This value is not expected to change during the lifecycle of an offen instance. Changing it would mean all existing user accounts **cannot log in anymore**.
 
 ---
+
+`SMTP` is a namespace used for configuring how transactional email is being sent. If any of these values is missing, offen will fallback to using local `sendmail` which will likely be unreliable, so configuring these values is recommended.
 
 #### `OFFEN_SMTP_USER`
 

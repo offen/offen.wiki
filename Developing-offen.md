@@ -2,7 +2,9 @@
 
 Developing offen currently requires [Docker][docker] and [docker-compose][] to be installed and working correctly. Both tools are free and available for Linux, Windows and Mac.
 
-If your system knows how to run `make` it will help a lot with common tasks like installing dependencies and building, yet you will still be able to work on offen without it (which is likely the case if you are developing on Windows). If you are on an older version of Windows and want to use `make`, consider installing [Git Bash][git-bash], if you are using Windows 10, you could use the [Windows Subsystem for Linux][wsl]. Alternatively you can look up the commands in the Makefile and resort to manually running them in sequence.
+If your system knows how to run `make` it will help a lot with common tasks like installing dependencies and building, yet you will still be able to work on offen without it (this will likely be the case if you are developing on Windows).
+
+If you are on an older version of Windows and want to use `make`, consider installing [Git Bash][git-bash], if you are using Windows 10, you could use the [Windows Subsystem for Linux][wsl]. Alternatively, you can look up the commands in the Makefile and resort to manually running them in sequence.
 
 [docker]: https://docs.docker.com/install/
 [docker-compose]: https://docs.docker.com/compose/install/
@@ -95,11 +97,11 @@ make migrate
 
 ## Generating usage data for development
 
-As all usage data is encrypted and bound to user keys it is not possible to script the generation of seed data used for development. In the default development setup, the ìndex page at <http://localhost:8080> deploys the offen script using the "develop" account that is available using the development login. This means you can manually create usage data by simply visiting the index page.
+As all usage data is encrypted and bound to user keys it is not possible to script the generation of seed data used for development. In the default development setup, the index page at <http://localhost:8080> deploys the offen script using the "develop" account that is available using the development login. This means you can manually create usage data by simply visiting this index page.
 
 ## Understanding the development setup
 
-When compiled, offen builds into a single binary file that includes the server application as well as all assets it serves. This is great for distribution, but it's a tedious process hindering a rapid feedback cycle in development. This is why when running the development environment the following setup will be launched:
+When built for production use, offen builds into a single binary file that includes the server application, as well as all static assets like Stylesheets and JavaScript files that it serves. This is great for distribution, but it's a tedious process getting in the way of a rapid feedback cycle in development. This is why when running the development environment the following setup will be launched instead:
 
 - the `server` application starts and is routed as-is through an `nginx` reverse proxy. Package [refresh][] is used to live reload the application on code changes
 - on top of the server application, the routes for the client side sub-applications (the `auditorium`, the `vault`  and the `script`) are overridden by the `nginx` setup and routed to a [live-reloading development version][budo] of these subapps

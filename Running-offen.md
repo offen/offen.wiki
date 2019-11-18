@@ -16,10 +16,18 @@ offen writes data to a database. `offen bootstrap` ensures the configured databa
 
 ```
 Usage of bootstrap:
-  -migration
-        whether to run migrations (default true)
+  -email string
+        the email address used for login
+  -forceid string
+        force usage of given account id
+  -name string
+        the account name
+  -password string
+        the password used for login
+  -populate
+        in case required secrets are missing from the configuration, create and persist them in ~/.config/offen.env (default true)
   -source string
-        the configuration file (default "bootstrap.yml")
+        the configuration file
 ```
 
 In case the current runtime configuration is incomplete, this command will generate missing secrets and store them on the system so that they get picked up when the application is run the next time.
@@ -40,23 +48,25 @@ The default length of 16 is a good default for the secrets required for configur
 
 ### `offen version`
 
-Running `offen version` prints information about the revision the binary has been built from.
+Running `offen version` prints information about the git revision the binary has been built from.
 
 --
 
 ### When run as a horizontally scaling service
 
+These commands are only relevant when you plan to run offen as a horizontally scaling service, i.e. you might have multiple instances of the application writing to and reading from the same database.
+
 #### `offen migrate`
 
 Running `offen migrate` applies pending database migrations to the configured database. This is only necessary in case you have updated the binary installation and run it against the same database setup.
 
-In case you have configured offen to run as a single node setup (which is the default), this will automatically be run on application startup. Running migrations manually really only is required in case you deploy offen as a horizontally scaling service.
+In case you have configured offen to run as a single node setup (which is the default), this will automatically be run on application startup.
 
 #### `offen expire`
 
 Event data in offen is expected to expire and be pruned after a defined timeframe (the default value is half a year). Running `offen expire` looks for events in the configured database that qualify for deletion and removes them. This is a destructive operation and cannot be undone.
 
-In case you have configured offen to run as a single node setup (which is the default), a job running this command will automatically be scheduled, so you will never need to run this yourself. Purging expired events manually really only is required in case you deploy offen as a horizontally scaling service.
+In case you have configured offen to run as a single node setup (which is the default), a job running this command will automatically be scheduled, so you will never need to run this yourself.
 
 ## Configuring the application at runtime
 
@@ -147,7 +157,6 @@ Defaults to `4464h`.
 This value specifies how long events are kept before being deleted. It also determines the expiry date of the user cookie that is used to enable users to access their data. The value is expected to be specified as a valid [Golang duration string][go-duration]. Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
 
 [go-duration]: https://golang.org/pkg/time/#ParseDuration
-
 
 
 #### `OFFEN_APP_DISABLESECURECOOKIE`

@@ -51,6 +51,12 @@ __Using SSL for your site will be benefitial regarding lots of other aspects as 
 [lets-encrypt]: https://letsencrypt.org/
 [secure-context]: https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts/features_restricted_to_secure_contexts
 
+### Choosing a datastore
+
+offen is expecting a relational datastore to be available for it to store event and account data. By default it will use a SQLite database that is simply stored on the host system.
+
+In case you want to scale offen or need more performance you might want to use a MySQL or Postgres database instead. See the configuration section below for how to configure dialect and database location.
+
 ## Using the `offen` binary
 
 offen is distributed as a single binary `offen` that you can download and deploy to basically any environment. Alternatively [offen/offen][] is available on Docker Hub and wraps the same command that is described here.

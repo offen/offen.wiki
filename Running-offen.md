@@ -161,7 +161,7 @@ The `SERVER` namespace collects settings that affect the behavior of the HTTP se
 
 Defaults to `8080`.
 
-The port the application listens on. 
+The port the application listens on.
 
 #### `OFFEN_SERVER_REVERSEPROXY`
 
@@ -176,6 +176,18 @@ Defaults to `false`.
 By default, offen uses secure cookies, meaning they will be only be sent along with HTTPS requests. In case you need to host your instance using HTTP, you can set this key to `true` to disable secure cookies.
 
 **Heads up**: We strongly recommend running offen using a connection secured by SSL. Get in touch if you need help evaluating the options for enabling HTTPS for your site.
+
+#### `OFFEN_SERVER_SSLCERTIFICATE`
+
+In case you own a SSL certificate that is valid for the domain you are planning to serve your offen instance from, you can pass the location of the certificate file using this variable. It also requires `OFFEN_SERVER_SSLKEY` to be set.
+
+#### `OFFEN_SERVER_SSLKEY`
+
+In case you own a SSL certificate that is valid for the domain you are planning to serve your offen instance from, you can pass the location of the key file using this variable. It also requires `OFFEN_SERVER_SSLCERTIFICATE` to be set.
+
+#### `OFFEN_SERVER_AUTOTLS`
+
+In case you want offen to automatically request a free SSL certifcate from LetsEncrypt you can use this parameter and assign the domain name (e.g. `offen.mydomain.org`) you are planning to serve offen from. This will have the application automatically handle certificate issuing and renewal.
 
 ---
 

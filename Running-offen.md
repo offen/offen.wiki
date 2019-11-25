@@ -1,3 +1,58 @@
+## Requirements
+
+If you just want to experiment with offen or give it a quick test drive, you can [download the latest binary][repo-releases] for your OS and run the application on your local system. This will give you access to a fully functioning application that persists data in a local temporary database.
+
+---
+
+In case you want to use offen for collecting usage data in a production setup or similar, there are a few requirements to consider.
+
+[repo-releases]: https://github.com/offen/offen/releases
+
+### Running the application as a service
+
+offen is a single binary that binds to a TCP port and listens for incoming traffic. This means that in a production setup you will need to ensure the process is always running and restarts on failure or system restart.
+
+Choice of tools for this task depends heavily on your host OS.
+
+### Running the application behind a reverse proxy
+
+offen itself is hardened in order to be exposed to the public internet directly. You still might want to use a reverse proxy like Apache or nginx in front of the process. This lets you leverage its buffering and caching capabilities, thus making the application easier to configure and run moore smoothly in times of heavy load.
+
+See the configuration section below for how to run offen behind a reverse proxy.
+
+### Usage of a subdomain
+
+offen uses the [Same-origin policy][sop] for protecting usage data from being accessed by third party scripts.
+
+In a hypothetical scenario where you are using your offen instance to collect usage data for the domain `www.mywebsite.org`, your offen instance should be bound to a _different_ subdomain of your host domain, e.g. `offen.mywebsite.org`. This ensures that
+1. usage data is readable for that domain only
+1. third-party cookie restrictions do not apply
+
+In the above scenario you would use offen on your website by embedding the following script:
+
+```html
+<script src="https://offen.mywebsite.org/script.js" data-account-id="<YOUR_ACCOUNT_ID>"></script>
+```
+
+In case you would use the script on a website running on an entirely different host, usage data would be collected for users that have third party cookies enabled only.
+
+[sop]: https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
+
+### https protocol
+
+offen itself **requires to be served using SSL**. This enables us to guarantee data is being transmitted without the possibility of third parties intercepting any communication. In case you do not have a SSL certificate for your domain, you can configure offen to automatically request and periodically renew a free certificate for the subdomain it is running on from [LetsEncrypt][lets-encrypt]. See the configuration section below for how to use this feature.
+
+In case you do have a SSL certificate for the domain you are planning to run offen on, pass the certificate's location to the runtime configuration and offen will use the certificate. See the configuration section below for information on how to do so.
+
+While offen can take care of itself being run using SSL, the protocol used to serve the host document also matters, as it defines whether browsers [consider the execution context secure][secure-context] or not. This means that in case you serve your website using plain HTTP, offen will not be able to use native cryptographic methods for encrypting usage data and will fall back to userland implementations instead. This approach is heavy and slow and is __not recommended__.
+
+__Using SSL for your site will be benefitial regarding lots of other aspects as well.__ You can check the [LetsEncrypt website][lets-encrypt] for plenty of information on how to get free and robust SSL for any setup.
+
+[lets-encrypt]: https://letsencrypt.org/
+[secure-context]: https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts/features_restricted_to_secure_contexts
+
+## Using the `offen` binary
+
 offen is distributed as a single binary `offen` that you can download and deploy to basically any environment. Alternatively [offen/offen][] is available on Docker Hub and wraps the same command that is described here.
 
 [offen/offen]: https://hub.docker.com/r/offen/offen

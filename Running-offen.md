@@ -12,7 +12,7 @@ In case you want to use offen for collecting usage data in a production setup or
 
 offen is a single binary that binds to a TCP port and listens for incoming traffic. This means that in a production setup you will need to ensure the process is always running and restarts on failure or system restart.
 
-Choice of tools for this task depends heavily on your host OS.
+Choice of tools for this task depends heavily on your host OS. Alternatively, you can use the official Docker image that wraps the binary to have a unified interface across operating systems for this task.
 
 ### Running the application behind a reverse proxy
 

@@ -61,6 +61,12 @@ In case you want to scale offen or need more performance you might want to use a
 
 offen is distributed as a single binary `offen` that you can download and deploy to basically any environment. Alternatively [offen/offen][] is available on Docker Hub and wraps the same command that is described here.
 
+### Transactional email
+
+offen can email you a link to reset your account's password in case you forgot it. The recommended way of doing so is configuring offen with SMTP credentials (you might well be able to use your default mail setup here).
+
+In case you do not configure this, offen falls back to a local `sendmail` installation if found, yet it is very likely that these messages will never arrive at all due to system restrictions or third parties bouncing email sent using that channel.
+
 [offen/offen]: https://hub.docker.com/r/offen/offen
 
 ## Starting the application

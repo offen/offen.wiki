@@ -224,14 +224,6 @@ This value specifies how long events are kept before being deleted. It also dete
 [go-duration]: https://golang.org/pkg/time/#ParseDuration
 
 
-#### `OFFEN_APP_DISABLESECURECOOKIE`
-
-Defaults to `false`.
-
-By default, offen uses secure cookies, meaning they will be only be sent along with HTTPS requests. In case you need to host your instance using HTTP, you can set this key to `true` to disable secure cookies.
-
-**Heads up**: We strongly recommend running offen using a connection secured by SSL. Get in touch if you need help evaluating the options for enabling HTTPS for your site.
-
 #### `OFFEN_APP_LOCALE`
 
 Defaults to `en`.

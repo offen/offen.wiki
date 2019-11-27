@@ -111,7 +111,7 @@ The default length of 16 is a good default for the secrets required for configur
 
 Running `offen version` prints information about the git revision the binary has been built from.
 
---
+---
 
 ### When run as a horizontally scaling service
 
@@ -174,14 +174,6 @@ The port the application listens on.
 Defaults to `false`.
 
 If set to `true` the application will assume it is running behind a reverse proxy. This means it does not add caching or security related headers to any response. Logging requests to `stdout` is also disabled.
-
-#### `OFFEN_SERVER_DISABLESECURECOOKIE`
-
-Defaults to `false`.
-
-By default, offen uses secure cookies, meaning they will be only be sent along with HTTPS requests. In case you need to host your instance using HTTP, you can set this key to `true` to disable secure cookies.
-
-**Heads up**: We strongly recommend running offen using a connection secured by SSL. Get in touch if you need help evaluating the options for enabling HTTPS for your site.
 
 #### `OFFEN_SERVER_SSLCERTIFICATE`
 

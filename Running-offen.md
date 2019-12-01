@@ -95,9 +95,24 @@ Usage of bootstrap:
         in case required secrets are missing from the configuration, create and persist them in ~/.config/offen.env (default true)
   -source string
         the configuration file
+  -stdin-password
+        read password from stdin
 ```
 
 In case the current runtime configuration is incomplete, this command will generate missing secrets and store them on the system so that they get picked up when the application is run the next time.
+
+If you do not want to supply your root account's password in plaintext, you can use `-stdin-password` and either pipe your password:
+
+```sh
+cat pass.txt | ./offen bootstrap -stdin-password ...
+```
+
+or have the command prompt for it:
+
+```
+$ ./offen bootstrap -email you@domain.com -name test -stdin-password  
+INFO[0000] You can now enter your password:  
+```
 
 ### `offen secret`
 

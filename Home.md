@@ -2,6 +2,6 @@
 
 ***
 
-Welcome to the offen wiki.
+Welcome to the Offen wiki.
 
 

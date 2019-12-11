@@ -41,3 +41,19 @@ __Mobile Users__ is the percentage of users (not pageviews) that Offen considers
 ### Average Page Load Time
 
 __Average Page Load Time__ is the average time it took for served pages to become interactive. In case you use a Single Page Application with client side routing only the initial page load will be measured. Subsequent navigation via `pushState` will be excluded as this metric does not apply in this scenario.
+
+### Pages
+
+__Pages__ displays a list of pages that counts the number of pageviews per URL. These URLs are stripped off any querystring or hash parameters.
+
+### Referrers
+
+__Referrers__ is a list of referrer values that directed users to pages using the Offen instance. Referrers will display only their domain and will also exclude referrals that are coming from the same host domain.
+
+### Landing Pages
+
+__Landing Pages__ lists and counts the entry pages for each session in the selected timeframe. Subsequent pageviews from these sessions are dropped, leaving the list with the URLs only that users first interacted within a session. Note that this is collected on session level, so a unique returning user might create multiple landing pages.
+
+### Exit Pages
+
+__Exit Pages__ lists and counts the exit pages for each session in the selected timeframe. Only sessions with more than one pageview are taken into account, counting the event with the most recent timestamp. Note that this is collected on session level, so a unique returning user might create multiple exit pages.

@@ -1,34 +1,34 @@
 ## Requirements
 
-If you just want to experiment with offen or give it a quick test drive, you can [download the latest binary][repo-releases] for your OS and run the application on your local system. This will give you access to a fully functioning application that persists data in a local temporary database.
+If you just want to experiment with Offen or give it a quick test drive, you can [download the latest binary][repo-releases] for your OS and run the application on your local system. This will give you access to a fully functioning application that persists data in a local temporary database.
 
 ---
 
-In case you want to use offen for collecting usage data in a production setup or similar, there are a few requirements to consider.
+In case you want to use Offen for collecting usage data in a production setup or similar, there are a few requirements to consider.
 
 [repo-releases]: https://github.com/offen/offen/releases
 
 ### Running the application as a service
 
-offen is a single binary that binds to a TCP port and listens for incoming traffic. This means that in a production setup you will need to ensure the process is always running and restarts on failure or system restart.
+Offen is a single binary that binds to a TCP port and listens for incoming traffic. This means that in a production setup you will need to ensure the process is always running and restarts on failure or system restart.
 
 Choice of tools for this task depends heavily on your host OS. Alternatively, you can use the official Docker image that wraps the binary to have a unified interface across operating systems for this task.
 
 ### Running the application behind a reverse proxy
 
-offen itself is hardened in order to be exposed to the public internet directly. You still might want to use a reverse proxy like Apache or nginx in front of the process. This lets you leverage its buffering and caching capabilities, thus making the application easier to configure and run moore smoothly in times of heavy load.
+Offen itself is hardened in order to be exposed to the public internet directly. You still might want to use a reverse proxy like Apache or nginx in front of the process. This lets you leverage its buffering and caching capabilities, thus making the application easier to configure and run moore smoothly in times of heavy load.
 
-See the configuration section below for how to run offen behind a reverse proxy.
+See the configuration section below for how to run Offen behind a reverse proxy.
 
 ### Usage of a subdomain
 
-offen uses the [Same-origin policy][sop] for protecting usage data from being accessed by third party scripts.
+Offen uses the [Same-origin policy][sop] for protecting usage data from being accessed by third party scripts.
 
-In a hypothetical scenario where you are using your offen instance to collect usage data for the domain `www.mywebsite.org`, your offen instance should be bound to a _different_ subdomain of your host domain, e.g. `offen.mywebsite.org`. This ensures that
+In a hypothetical scenario where you are using your Offen instance to collect usage data for the domain `www.mywebsite.org`, your Offen instance should be bound to a _different_ subdomain of your host domain, e.g. `offen.mywebsite.org`. This ensures that
 1. usage data is readable for that domain only
 1. third-party cookie restrictions do not apply
 
-In the above scenario you would use offen on your website by embedding the following script:
+In the above scenario you would use Offen on your website by embedding the following script:
 
 ```html
 <script src="https://offen.mywebsite.org/script.js" data-account-id="<YOUR_ACCOUNT_ID>"></script>
@@ -40,11 +40,11 @@ In case you would use the script on a website running on an entirely different h
 
 ### https protocol
 
-offen itself **requires to be served using SSL**. This enables us to guarantee data is being transmitted without the possibility of third parties intercepting any communication. In case you do not have a SSL certificate for your domain, you can configure offen to automatically request and periodically renew a free certificate for the subdomain it is running on from [LetsEncrypt][lets-encrypt]. See the configuration section below for how to use this feature.
+Offen itself **requires to be served using SSL**. This enables us to guarantee data is being transmitted without the possibility of third parties intercepting any communication. In case you do not have a SSL certificate for your domain, you can configure Offen to automatically request and periodically renew a free certificate for the subdomain it is running on from [LetsEncrypt][lets-encrypt]. See the configuration section below for how to use this feature.
 
-In case you do have a SSL certificate for the domain you are planning to run offen on, pass the certificate's location to the runtime configuration and offen will use the certificate. See the configuration section below for information on how to do so.
+In case you do have a SSL certificate for the domain you are planning to run Offen on, pass the certificate's location to the runtime configuration and Offen will use the certificate. See the configuration section below for information on how to do so.
 
-While offen can take care of itself being run using SSL, the protocol used to serve the host document also matters, as it defines whether browsers [consider the execution context secure][secure-context] or not. This means that in case you serve your website using plain HTTP, offen will not be able to use native cryptographic methods for encrypting usage data and will fall back to userland implementations instead. This approach is heavy and slow and is __not recommended__.
+While Offen can take care of itself being run using SSL, the protocol used to serve the host document also matters, as it defines whether browsers [consider the execution context secure][secure-context] or not. This means that in case you serve your website using plain HTTP, Offen will not be able to use native cryptographic methods for encrypting usage data and will fall back to userland implementations instead. This approach is heavy and slow and is __not recommended__.
 
 __Using SSL for your site will be benefitial regarding lots of other aspects as well.__ You can check the [LetsEncrypt website][lets-encrypt] for plenty of information on how to get free and robust SSL for any setup.
 
@@ -55,17 +55,17 @@ __Using SSL for your site will be benefitial regarding lots of other aspects as 
 
 offen is expecting a relational datastore to be available for it to store event and account data. By default it will use a SQLite database that is simply stored on the host system.
 
-In case you want to scale offen or need more performance you might want to use a MySQL or Postgres database instead. See the configuration section below for how to configure dialect and database location.
+In case you want to scale Offen or need more performance you might want to use a MySQL or Postgres database instead. See the configuration section below for how to configure dialect and database location.
 
 ### Transactional email
 
-offen can email you a link to reset your account's password in case you forgot it. The recommended way of doing so is configuring offen with SMTP credentials (you might well be able to use your default mail setup here).
+Offen can email you a link to reset your account's password in case you forgot it. The recommended way of doing so is configuring Offen with SMTP credentials (you might well be able to use your default mail setup here).
 
-In case you do not configure this, offen falls back to a local `sendmail` installation if found, yet it is very likely that these messages will never arrive at all due to system restrictions or third parties bouncing email sent using that channel.
+In case you do not configure this, Offen falls back to a local `sendmail` installation if found, yet it is very likely that these messages will never arrive at all due to system restrictions or third parties bouncing email sent using that channel.
 
 ## Using the `offen` binary
 
-offen is distributed as a single binary `offen` that you can download and deploy to basically any environment. Alternatively [offen/offen][] is available on Docker Hub and wraps the same command that is described here.
+Offen is distributed as a single binary `offen` that you can download and deploy to basically any environment. Alternatively [offen/offen][] is available on Docker Hub and wraps the same command that is described here.
 
 [offen/offen]: https://hub.docker.com/r/offen/offen
 
@@ -79,7 +79,7 @@ It is also aliased as `offen serve`.
 
 ### `offen bootstrap`
 
-offen writes data to a database. `offen bootstrap` ensures the configured database is set up correctly and populated with seed data.
+Offen writes data to a database. `offen bootstrap` ensures the configured database is set up correctly and populated with seed data.
 
 ```
 Usage of bootstrap:
@@ -116,7 +116,7 @@ INFO[0000] You can now enter your password:
 
 ### `offen secret`
 
-offen requires secret random values to be provided in its runtime configuration. `offen secret` can be used to generate Base64 encoded secrets of the requested length and count.
+Offen requires secret random values to be provided in its runtime configuration. `offen secret` can be used to generate Base64 encoded secrets of the requested length and count.
 
 ```
 Usage of secret:
@@ -142,17 +142,17 @@ These commands are only relevant when you plan to run offen as a horizontally sc
 
 Running `offen migrate` applies pending database migrations to the configured database. This is only necessary in case you have updated the binary installation and run it against the same database setup.
 
-In case you have configured offen to run as a single node setup (which is the default), this will automatically be run on application startup.
+In case you have configured Offen to run as a single node setup (which is the default), this will automatically be run on application startup.
 
 #### `offen expire`
 
-Event data in offen is expected to expire and be pruned after a defined timeframe (the default value is half a year). Running `offen expire` looks for events in the configured database that qualify for deletion and removes them. This is a destructive operation and cannot be undone.
+Event data in Offen is expected to expire and be pruned after a defined timeframe (the default value is half a year). Running `offen expire` looks for events in the configured database that qualify for deletion and removes them. This is a destructive operation and cannot be undone.
 
-In case you have configured offen to run as a single node setup (which is the default), a job running this command will automatically be scheduled, so you will never need to run this yourself.
+In case you have configured Offen to run as a single node setup (which is the default), a job running this command will automatically be scheduled, so you will never need to run this yourself.
 
 ## Configuring the application at runtime
 
-The main interface to configuring offen at runtime is using your systems environment variables. All variables are following the pattern of `OFFEN_<scope>_<key>`, e.g. `OFFEN_SERVER_PORT`. In addition to setting variables in the environment offen also allows for setting these values in [`env` files][dotenv].
+The main interface to configuring Offen at runtime is using your systems environment variables. All variables are following the pattern of `OFFEN_<scope>_<key>`, e.g. `OFFEN_SERVER_PORT`. In addition to setting variables in the environment Offen also allows for setting these values in [`env` files][dotenv].
 
 [dotenv]: https://github.com/joho/godotenv
 
@@ -160,7 +160,7 @@ The main interface to configuring offen at runtime is using your systems environ
 
 #### On Linux and MacOS
 
-When running on Linux, offen looks for files named `offen.env` in the following locations, highest precedence first:
+When running on Linux, Offen looks for files named `offen.env` in the following locations, highest precedence first:
 
 - In the working directory where the `offen` binary is located, which can be used for installation specific config values
 - In `~/.config` which can be used for user-specific config values
@@ -198,19 +198,19 @@ If set to `true` the application will assume it is running behind a reverse prox
 
 #### `OFFEN_SERVER_SSLCERTIFICATE`
 
-In case you own a SSL certificate that is valid for the domain you are planning to serve your offen instance from, you can pass the location of the certificate file using this variable. It also requires `OFFEN_SERVER_SSLKEY` to be set.
+In case you own a SSL certificate that is valid for the domain you are planning to serve your Offen instance from, you can pass the location of the certificate file using this variable. It also requires `OFFEN_SERVER_SSLKEY` to be set.
 
 #### `OFFEN_SERVER_SSLKEY`
 
-In case you own a SSL certificate that is valid for the domain you are planning to serve your offen instance from, you can pass the location of the key file using this variable. It also requires `OFFEN_SERVER_SSLCERTIFICATE` to be set.
+In case you own a SSL certificate that is valid for the domain you are planning to serve your Offen instance from, you can pass the location of the key file using this variable. It also requires `OFFEN_SERVER_SSLCERTIFICATE` to be set.
 
 #### `OFFEN_SERVER_AUTOTLS`
 
-In case you want offen to automatically request a free SSL certifcate from LetsEncrypt you can use this parameter and assign the domain name (e.g. `offen.mydomain.org`) you are planning to serve offen from. This will have the application automatically handle certificate issuing and renewal.
+In case you want Offen to automatically request a free SSL certifcate from LetsEncrypt you can use this parameter and assign the domain name (e.g. `offen.mydomain.org`) you are planning to serve Offen from. This will have the application automatically handle certificate issuing and renewal.
 
 ---
 
-The `DATABASE` namespace collects settings regarding the connected persistence layer. If you do not configure any of these, offen will be able to start, but data will not persist as it will be saved into a local temporary database.
+The `DATABASE` namespace collects settings regarding the connected persistence layer. If you do not configure any of these, Offen will be able to start, but data will not persist as it will be saved into a local temporary database.
 
 #### `OFFEN_DATABASE_DIALECT`
 
@@ -249,7 +249,7 @@ This value specifies how long events are kept before being deleted. It also dete
 
 Defaults to `en`.
 
-The locale the application will use when displaying user facing text. Right now, only `en` is supported. In case you want to contribute to offen by adding a new locale, we'd love to hear from you.
+The locale the application will use when displaying user facing text. Right now, only `en` is supported. In case you want to contribute to Offen by adding a new locale, we'd love to hear from you.
 
 #### `OFFEN_APP_LOGLEVEL`
 
@@ -261,7 +261,7 @@ Specifies the application's log level. Possible values are `debug`, `info`, `war
 
 Defaults to `true`.
 
-In case you want to run offen as a horizontally scaling service, you can set this value to `true`. This will disable all cron jobs and similar that handle automated database migration and event expiration.
+In case you want to run Offen as a horizontally scaling service, you can set this value to `true`. This will disable all cron jobs and similar that handle automated database migration and event expiration.
 
 ---
 
@@ -277,11 +277,11 @@ A Base64 encoded secret that is used for signing cookies. Ideally, it is of 16 b
 
 No default value.
 
-offen does not store Email addresses in plain text, but in a hashed form. This salt is used for hashing addresses. Ideally, it is of 16 bytes length. This value is not expected to change during the lifecycle of an offen instance. Changing it would mean all existing user accounts **cannot log in anymore**.
+Offen does not store Email addresses in plain text, but in a hashed form. This salt is used for hashing addresses. Ideally, it is of 16 bytes length. This value is not expected to change during the lifecycle of an Offen instance. Changing it would mean all existing user accounts **cannot log in anymore**.
 
 ---
 
-`SMTP` is a namespace used for configuring how transactional email is being sent. If any of these values is missing, offen will fallback to using local `sendmail` which will likely be unreliable, so configuring these values is recommended.
+`SMTP` is a namespace used for configuring how transactional email is being sent. If any of these values is missing, Offen will fallback to using local `sendmail` which will likely be unreliable, so configuring these values is recommended.
 
 #### `OFFEN_SMTP_USER`
 

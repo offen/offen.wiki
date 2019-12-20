@@ -50,6 +50,14 @@ __Pages__ displays a list of pages that counts the number of pageviews per URL. 
 
 __Referrers__ is a list of referrer values that directed users to pages using the Offen instance. Referrers will display only their domain and will also exclude referrals that are coming from the same host domain.
 
+### Campaigns
+
+__Campaigns__ is a list of referrer values that directed users to pages using the Offen instance. For this metric, referrers will be grouped by the `utm_campaign` values contained in their querystring parameters.
+
+### Sources
+
+__Sources__ is a list of referrer values that directed users to pages using the Offen instance. For this metric, referrers will be grouped by the `utm_source` values contained in their querystring parameters.
+
 ### Landing Pages
 
 __Landing Pages__ lists and counts the entry pages for each session in the selected timeframe. Subsequent pageviews from these sessions are dropped, leaving the list with the URLs only that users first interacted within a session. Note that this is collected on session level, so a unique returning user might create multiple landing pages.
@@ -57,3 +65,15 @@ __Landing Pages__ lists and counts the entry pages for each session in the selec
 ### Exit Pages
 
 __Exit Pages__ lists and counts the exit pages for each session in the selected timeframe. Only sessions with more than one pageview are taken into account, counting the event with the most recent timestamp. Note that this is collected on session level, so a unique returning user might create multiple exit pages.
+
+### Weekly retention
+
+__Weekly retention__ displays a matrix visualizing user retention over the course of the last 4 weeks. For each of the previous weeks, the percentage of this week's users that have visited the account is calculated and displayed.
+
+A week is defined as a sequence of 7 days (as opposed to a week in the calendar) in this scenario, so updates are rolling.
+
+### Right now
+
+This metric is only displayed to operators.
+
+The Right now panel displays metrics that are only looking at the last 15 minutes. The active pages metric will display only pages that users are currently interacting with, so this will fluctuate with users progressing in their session's flow.

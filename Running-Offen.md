@@ -132,6 +132,10 @@ The default length of 16 is a good default for the secrets required for configur
 
 Running `offen version` prints information about the git revision the binary has been built from.
 
+### `offen demo`
+
+`offen demo` starts a one-off demo instance that requires zero configuration. This is meant for anyone that wants to have a look at what Offen is offering but doesn't want to set up any configuration yet. Data is persisted in an in-memory database that will be deleted once the process is shut down.
+
 ---
 
 ### When run as a horizontally scaling service

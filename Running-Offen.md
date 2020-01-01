@@ -77,12 +77,12 @@ It is also aliased as `offen serve`.
 
 ## Subcommands
 
-### `offen bootstrap`
+### `offen setup`
 
-Offen writes data to a database. `offen bootstrap` ensures the configured database is set up correctly and populated with seed data.
+Offen writes data to a database. `offen setup` ensures the configured database is set up correctly and populated with seed data.
 
 ```
-Usage of bootstrap:
+Usage of setup:
   -email string
         the email address used for login
   -forceid string
@@ -99,18 +99,18 @@ Usage of bootstrap:
         read password from stdin
 ```
 
-In case the current runtime configuration is incomplete, this command will generate missing secrets and store them on the system so that they get picked up when the application is run the next time.
+In case the current runtime configuration is incomplete, the command will generate missing secrets and store them on the system so that they get picked up when the application is run the next time.
 
 If you do not want to supply your root account's password in plaintext, you can use `-stdin-password` and either pipe your password:
 
 ```sh
-cat pass.txt | ./offen bootstrap -stdin-password ...
+cat pass.txt | ./offen setup -stdin-password ...
 ```
 
 or have the command prompt for it:
 
 ```
-$ ./offen bootstrap -email you@domain.com -name test -stdin-password  
+$ ./offen setup -email you@domain.com -name test -stdin-password
 INFO[0000] You can now enter your password:  
 ```
 

@@ -164,15 +164,16 @@ The main interface to configuring Offen at runtime is using your systems environ
 
 #### On Linux and MacOS
 
-When running on Linux, Offen looks for files named `offen.env` in the following locations, highest precedence first:
+When running on Linux or Darwin, Offen looks for files named `offen.env` in the following locations, highest precedence first:
 
-- In the working directory where the `offen` binary is located, which can be used for installation specific config values
-- In `~/.config` which can be used for user-specific config values
-- In `/etc/offen` which can be used for system-wide config values
+- In the current working directory
+- In `~/.config`
+- In `$XDG_CONFIG_HOME`
+- In `/etc/offen`
 
 #### On Windows
 
-_TBD_
+On Windows, Offen expects a file named `offen.env` to be present in the current working directory.
 
 ### Configuration format
 

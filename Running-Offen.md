@@ -85,6 +85,8 @@ Offen writes data to a database. `offen setup` ensures the configured database i
 Usage of setup:
   -email string
         the email address used for login
+  -envfile string
+        the env file to use
   -forceid string
         force usage of given account id
   -name string
@@ -92,11 +94,12 @@ Usage of setup:
   -password string
         the password used for login
   -populate
-        in case required secrets are missing from the configuration, create and persist them in ~/.config/offen.env (default true)
+        in case required secrets are missing from the configuration, create and persist them in the target env file
   -source string
         the configuration file
   -stdin-password
         read password from stdin
+
 ```
 
 In case the current runtime configuration is incomplete, the command will generate missing secrets and store them on the system so that they get picked up when the application is run the next time.
@@ -164,7 +167,7 @@ The main interface to configuring Offen at runtime is using your systems environ
 
 #### On Linux and MacOS
 
-When running on Linux or Darwin, Offen looks for files named `offen.env` in the following locations, highest precedence first:
+In case a `-envfile` flag was specified when invoking a command, Offen will use this file. In case no such flag was given, Offen looks for files named `offen.env` in the following locations:
 
 - In the current working directory
 - In `~/.config`
@@ -173,7 +176,7 @@ When running on Linux or Darwin, Offen looks for files named `offen.env` in the 
 
 #### On Windows
 
-On Windows, Offen expects a file named `offen.env` to be present in the current working directory.
+In case a `-envfile` flag was specified when invoking a command, Offen will use this file. In case no such flag was given, Offen expects a file named `offen.env` to be present in the current working directory.
 
 ### Configuration format
 
@@ -212,6 +215,12 @@ In case you own a SSL certificate that is valid for the domain you are planning 
 #### `OFFEN_SERVER_AUTOTLS`
 
 In case you want Offen to automatically request a free SSL certifcate from LetsEncrypt you can use this parameter and assign the domain name (e.g. `offen.mydomain.org`) you are planning to serve Offen from. This will have the application automatically handle certificate issuing and renewal.
+
+#### `OFFEN_SERVER_CERTFICATECACHE`
+
+Defaults to `/var/www/.cache`
+
+When using the AutoTLS feature, this sets the location where Offen will be caching certificates.
 
 ---
 

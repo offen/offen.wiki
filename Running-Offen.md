@@ -167,7 +167,7 @@ The main interface to configuring Offen at runtime is using your systems environ
 
 #### On Linux and MacOS
 
-In case a `-envfile` flag was specified when invoking a command, Offen will use this file. In case no such flag was given, Offen looks for files named `offen.env` in the following locations:
+In case the `-envfile` flag was supplied with a value when invoking a command, Offen will use this file. In case no such flag was given, Offen looks for files named `offen.env` in the following locations:
 
 - In the current working directory
 - In `~/.config`
@@ -176,7 +176,7 @@ In case a `-envfile` flag was specified when invoking a command, Offen will use 
 
 #### On Windows
 
-In case a `-envfile` flag was specified when invoking a command, Offen will use this file. In case no such flag was given, Offen expects a file named `offen.env` to be present in the current working directory.
+In case the `-envfile` flag was supplied with a value when invoking a command, Offen will use this file. In case no such flag was given, Offen expects a file named `offen.env` to be present in the current working directory.
 
 ### Configuration format
 

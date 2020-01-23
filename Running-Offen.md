@@ -1,3 +1,5 @@
+## Test Drive
+
 If you just want to experiment with Offen or give it a quick test drive, you can [download the latest binary][repo-releases] for your OS and run the application in demo mode on your local system. It's even easier if you have Docker installed:
 
 ```
@@ -8,7 +10,7 @@ Head to `http://localhost:9876` and start your testing.
 
 [repo-releases]: https://github.com/offen/offen/releases
 
-## Requirements
+## Production requirements
 
 In case you want to use Offen for collecting usage data in a production setup or similar, there are a few requirements to consider.
 

@@ -1,12 +1,16 @@
-## Requirements
+If you just want to experiment with Offen or give it a quick test drive, you can [download the latest binary][repo-releases] for your OS and run the application in demo mode on your local system. It's even easier if you have Docker installed:
 
-If you just want to experiment with Offen or give it a quick test drive, you can [download the latest binary][repo-releases] for your OS and run the application on your local system. This will give you access to a fully functioning application that persists data in a local temporary database.
+```
+docker run --rm -it -p 9876:9876 offen/offen:latest demo -port 9876
+```
 
----
-
-In case you want to use Offen for collecting usage data in a production setup or similar, there are a few requirements to consider.
+Head to `http://localhost:9876` and start your testing.
 
 [repo-releases]: https://github.com/offen/offen/releases
+
+## Requirements
+
+In case you want to use Offen for collecting usage data in a production setup or similar, there are a few requirements to consider.
 
 ### Running the application as a service
 
@@ -16,7 +20,7 @@ Choice of tools for this task depends heavily on your host OS. Alternatively, yo
 
 ### Running the application behind a reverse proxy
 
-Offen itself is hardened in order to be exposed to the public internet directly. You still might want to use a reverse proxy like Apache or nginx in front of the process. This lets you leverage its buffering and caching capabilities, thus making the application easier to configure and run moore smoothly in times of heavy load.
+Offen itself is hardened in order to be exposed to the public internet directly. You still might want to use a reverse proxy like Apache or nginx in front of the process. This lets you leverage its buffering and caching capabilities, thus making the application easier to configure and run more smoothly in times of heavy load.
 
 See the configuration section below for how to run Offen behind a reverse proxy.
 
@@ -24,7 +28,7 @@ See the configuration section below for how to run Offen behind a reverse proxy.
 
 Offen uses the [Same-origin policy][sop] for protecting usage data from being accessed by third party scripts.
 
-In a hypothetical scenario where you are using your Offen instance to collect usage data for the domain `www.mywebsite.org`, your Offen instance should be bound to a _different_ subdomain of your host domain, e.g. `offen.mywebsite.org`. This ensures that
+In a hypothetical scenario where you are using your Offen instance to collect usage data for the domain `www.mywebsite.org`, your Offen instance should be bound to a _different_ subdomain of _the same_ host domain, e.g. `offen.mywebsite.org`. This ensures that
 1. usage data is readable for that domain only
 1. third-party cookie restrictions do not apply
 
@@ -34,15 +38,15 @@ In the above scenario you would use Offen on your website by embedding the follo
 <script src="https://offen.mywebsite.org/script.js" data-account-id="<YOUR_ACCOUNT_ID>"></script>
 ```
 
-In case you would use the script on a website running on an entirely different host, usage data would be collected for users that have third party cookies enabled only.
+In case you would use the script on a website running on an entirely different host domain, usage data would be collected for users that have third party cookies enabled only.
 
 [sop]: https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
 
 ### https protocol
 
-Offen itself **requires to be served using SSL**. This enables us to guarantee data is being transmitted without the possibility of third parties intercepting any communication. In case you do not have a SSL certificate for your domain, you can configure Offen to automatically request and periodically renew a free certificate for the subdomain it is running on from [LetsEncrypt][lets-encrypt]. See the configuration section below for how to use this feature.
+Offen itself __requires to be served using SSL__. This enables us to guarantee data is being transmitted without the possibility of third parties intercepting any communication. In case you do not have a SSL certificate for your Offen subdomain, you can configure Offen to automatically request and periodically renew a free certificate for the subdomain it is running on from [LetsEncrypt][lets-encrypt]. See the configuration section below for how to use this feature.
 
-In case you do have a SSL certificate for the domain you are planning to run Offen on, pass the certificate's location to the runtime configuration and Offen will use the certificate. See the configuration section below for information on how to do so.
+In case you do have a SSL certificate for the domain you are planning to run Offen on (e.g. a wildcard certificate for your top domain), pass the certificate's location to the runtime configuration and Offen will use the certificate. See the configuration section below for information on how to do so.
 
 While Offen can take care of itself being run using SSL, the protocol used to serve the host document also matters, as it defines whether browsers [consider the execution context secure][secure-context] or not. This means that in case you serve your website using plain HTTP, Offen will not be able to use native cryptographic methods for encrypting usage data and will fall back to userland implementations instead. This approach is heavy and slow and is __not recommended__.
 

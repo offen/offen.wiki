@@ -75,15 +75,15 @@ Offen is distributed as a single binary `offen` that you can download and deploy
 
 [offen/offen]: https://hub.docker.com/r/offen/offen
 
-## Starting the application
+### Starting the application
 
 Running `offen` without any arguments starts the actual application, listening to the port you configured. When deploying the application and exposing it to the internet, this will be the command you will be using.
 
 It is also aliased as `offen serve`.
 
-## Subcommands
+### Subcommands
 
-### `offen setup`
+#### `offen setup`
 
 Offen writes data to a database. `offen setup` ensures the configured database is set up correctly and populated with seed data.
 
@@ -123,7 +123,7 @@ $ ./offen setup -email you@domain.com -name test -stdin-password
 INFO[0000] You can now enter your password:  
 ```
 
-### `offen secret`
+#### `offen secret`
 
 Offen requires secret random values to be provided in its runtime configuration. `offen secret` can be used to generate Base64 encoded secrets of the requested length and count.
 
@@ -137,11 +137,11 @@ Usage of secret:
 
 The default length of 16 is a good default for the secrets required for configuring the application.
 
-### `offen version`
+#### `offen version`
 
 Running `offen version` prints information about the git revision the binary has been built from.
 
-### `offen demo`
+#### `offen demo`
 
 `offen demo` starts a one-off demo instance that requires zero configuration. This is meant for anyone that wants to have a look at what Offen is offering but doesn't want to set up any configuration yet. Data is persisted in an in-memory database that will be deleted once the process is shut down.
 
@@ -326,3 +326,17 @@ The SMTP hostname used when sending transactional email.
 Default value `587`.
 
 The SMTP port used when sending transactional email.
+
+## Embedding the Offen script
+
+Each page that is expected to be included in the statistics requires to load the Offen script. The script needs to be configured with the Account Id you want to use for that page.
+
+The script is served from `https://<your-installations-domain>/script.js` and can be included in any portion of your document, for example as portion of the document's `<head>`:
+
+```html
+<script src="https://<your-installations-domain>/script.js" data-account-id="<your-account-id>"></script>
+```
+
+Your account ID can be found when you log in to the Auditorium and select the account you want use.
+
+
